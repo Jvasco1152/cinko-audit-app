@@ -2,10 +2,11 @@ import { getSettings } from './storage'
 
 function getGroqClient() {
   const settings = getSettings()
-  if (!settings.groqApiKey) {
+  const apiKey = settings.groqApiKey || import.meta.env.VITE_GROQ_API_KEY
+  if (!apiKey) {
     throw new Error('No hay API key de Groq configurada. Ve a Configuración.')
   }
-  return settings.groqApiKey
+  return apiKey
 }
 
 async function callGroq(messages, model = null) {
